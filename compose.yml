@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: spring_todo
+      POSTGRES_USER: todo
+      POSTGRES_PASSWORD: ${TODO_DB_PASSWORD:-todo_local}
+    ports:
+      - "127.0.0.1:${TODO_DB_PORT:-55432}:5432"
+    volumes:
+      - todo_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todo -d spring_todo"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  todo_data:

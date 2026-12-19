@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: spring-todo
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${TODO_DB_PORT:55432}/spring_todo
+    username: todo
+    password: ${TODO_DB_PASSWORD:todo_local}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+server:
+  port: 8080
